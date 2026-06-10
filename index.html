@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apa nak makan tonight?</title>
+  <style>
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif; display: flex; align-items: center;
+      justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #fef3c7, #fde047);
+      transition: background 0.6s ease; padding: 20px; box-sizing: border-box;
+    }
+    .card {
+      background: white; padding: 40px 30px; border-radius: 28px; text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.06), 0 5px 15px rgba(0,0,0,0.04); max-width: 420px; width: 100%;
+    }
+    h1 {
+      font-size: 2.6rem; font-weight: 900; margin: 0 0 24px 0; line-height: 1.25; letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ef4444, #ec4899, #d946ef); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .btn {
+      background: #ef4444; color: white; border: none; padding: 16px 36px; font-size: 1.25rem;
+      font-weight: 800; border-radius: 99px; cursor: pointer; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35); width: 100%; outline: none; border: 4px solid white;
+    }
+    .btn:hover { transform: scale(1.05); filter: brightness(1.05); box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45); }
+    .btn:active { transform: scale(0.96); }
+    .result {
+      margin-top: 36px; opacity: 0; transform: scale(0.85) translateY(10px); transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .result.show { opacity: 1; transform: scale(1) translateY(0); }
+    .emoji { font-size: 5rem; display: block; margin-bottom: 8px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12)); }
+    .name { font-size: 2.4rem; font-weight: 905; color: #1e293b; margin: 0; letter-spacing: -0.02em; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">Apa nak makan tonight?</h1>
+    <button class="btn" onclick="pilih()">Pilih untuk saya!</button>
+    <div id="result" class="result">
+      <span id="emoji" class="emoji"></span>
+      <p id="name" class="name"></p>
+    </div>
+  </div>
+  <script>
+    const list = [
+      { n: "Nasi Lemak", e: "🍛", b: "linear-gradient(135deg, #ecfdf5, #a7f3d0)", c: "#059669" },
+      { n: "Roti Canai", e: "🫓", b: "linear-gradient(135deg, #fffbeb, #fef3c7)", c: "#d97706" },
+      { n: "Laksa", e: "🍜", b: "linear-gradient(135deg, #fff5f5, #fed7d7)", c: "#e53e3e" },
+      { n: "Satay", e: "🍢", b: "linear-gradient(135deg, #fffaf0, #feebc8)", c: "#dd6b20" },
+      { n: "Mee Goreng", e: "🍝", b: "linear-gradient(135deg, #fff5f5, #feb2b2)", c: "#c53030" },
+      { n: "Cendol", e: "🍧", b: "linear-gradient(135deg, #f0fdf4, #bbf7d0)", c: "#16a34a" },
+      { n: "Rendang", e: "🥩", b: "linear-gradient(135deg, #fafaf9, #e7e5e4)", c: "#57534e" },
+      { n: "Teh Tarik", e: "☕", b: "linear-gradient(135deg, #fdf6e2, #f5e6c4)", c: "#85581c" },
+      { n: "Mee Rebus", e: "🍜", b: "linear-gradient(135deg, #fffbeb, #fef08a)", c: "#ca8a04" },
+      { n: "Nasi Kerabu", e: "🍚", b: "linear-gradient(135deg, #eff6ff, #bfdbfe)", c: "#2563eb" }
+    ];
+    function pilih() {
+      const r = document.getElementById("result");
+      r.classList.remove("show");
+      setTimeout(() => {
+        const item = list[Math.floor(Math.random() * list.length)];
+        document.getElementById("emoji").textContent = item.e;
+        document.getElementById("name").textContent = item.n;
+        document.body.style.background = item.b;
+        document.querySelector(".btn").style.background = item.c;
+        document.querySelector(".btn").style.boxShadow = "0 8px 24px " + item.c + "50";
+        r.classList.add("show");
+      }, 150);
+    }
+  </script>
+</body>
+</html>
+
